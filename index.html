@@ -3,144 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scramjet Proxy Launcher</title>
+<title>Scramjet // Launcher</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 40px 20px; }
-.container { max-width: 1200px; margin: 0 auto; }
-header { text-align: center; color: white; margin-bottom: 50px; }
-h1 { font-size: 3em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
-.subtitle { font-size: 1.1em; opacity: 0.9; }
-.sites-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-bottom: 40px; }
-.site-btn { padding: 25px 20px; border: none; border-radius: 12px; font-size: 1em; font-weight: 600; cursor: pointer; transition: all .3s ease; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); color: white; }
-.site-btn:hover { transform: translateY(-8px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
-.emoji { font-size: 2.5em; }
-.video { background: linear-gradient(135deg, #FF0000 0%, #FF6B6B 100%); }
-.social { background: linear-gradient(135deg, #1f2937 0%, #374151 100%); }
-.music { background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%); }
-.shopping { background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%); }
-.messaging { background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%); }
-.work { background: linear-gradient(135deg, #10b981 0%, #34d399 100%); }
-.ai { background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%); }
-.news { background: linear-gradient(135deg, #06b6d4 0%, #14b8a6 100%); }
-.gaming { background: linear-gradient(135deg, #f97316 0%, #fb923c 100%); }
-.category { margin-bottom: 50px; }
-.category-title { color: white; font-size: 1.8em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid rgba(255,255,255,0.3); }
-.info-box { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 20px; border-radius: 12px; color: white; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.2); }
-.info-box h3 { margin-bottom: 10px; font-size: 1.2em; }
-input[type="text"] { width: 100%; padding: 10px; margin-top: 10px; border-radius: 6px; border: none; font-size: 1em; }
-@media (max-width: 768px) { h1 { font-size: 2em; } .sites-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
+  :root {
+    --bg: #060608;
+    --bg-panel: #0d0d12;
+    --bg-panel-hover: #131320;
+    --border: rgba(0, 255, 224, 0.14);
+    --border-hover: rgba(0, 255, 224, 0.55);
+    --accent: #00fff2;
+    --accent-dim: #00b3ac;
+    --accent2: #ff2ec4;
+    --text: #e6e6f0;
+    --text-dim: #6c6c80;
+    --mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: var(--mono); min-height: 100vh; padding: 48px 24px 80px; position: relative; overflow-x: hidden; }
+  .glow { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.16; pointer-events: none; z-index: 0; }
+  .glow-1 { width: 500px; height: 500px; background: var(--accent); top: -150px; left: -100px; animation: drift1 22s ease-in-out infinite; }
+  .glow-2 { width: 450px; height: 450px; background: var(--accent2); bottom: -180px; right: -120px; animation: drift2 26s ease-in-out infinite; }
+  @keyframes drift1 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(60px, 40px); } }
+  @keyframes drift2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-50px, -30px); } }
+  body::before { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.012), rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px); pointer-events: none; z-index: 1; }
+  .container { max-width: 1080px; margin: 0 auto; position: relative; z-index: 2; }
+  header { margin-bottom: 56px; }
+  .tag { display: inline-block; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--border-hover); padding: 3px 10px; border-radius: 3px; margin-bottom: 18px; }
+  h1 { font-size: 2.6rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text); text-shadow: 0 0 24px rgba(0,255,242,0.25); }
+  h1 .cursor { display: inline-block; width: 0.5em; background: var(--accent); margin-left: 6px; animation: blink 1.1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .subtitle { color: var(--text-dim); font-size: 0.92rem; margin-top: 10px; max-width: 60ch; line-height: 1.6; }
+  .notice { margin-top: 28px; border: 1px solid var(--border); background: var(--bg-panel); border-radius: 6px; padding: 14px 18px; font-size: 0.82rem; color: var(--text-dim); line-height: 1.6; }
+  .notice b { color: var(--accent2); font-weight: 600; }
+  .category { margin-bottom: 44px; }
+  .category-title { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+  .category-title::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent); }
+  .sites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .site-btn { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-family: var(--mono); font-size: 0.86rem; padding: 16px 14px; cursor: pointer; text-align: left; transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease; display: flex; align-items: center; gap: 10px; position: relative; }
+  .site-btn::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-dim); flex-shrink: 0; transition: background 0.2s ease, box-shadow 0.2s ease; }
+  .site-btn:hover { border-color: var(--border-hover); background: var(--bg-panel-hover); transform: translateY(-2px); }
+  .site-btn:hover::before { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .info-box { border: 1px solid var(--border); background: var(--bg-panel); border-radius: 6px; padding: 22px; margin-top: 8px; }
+  .info-box h3 { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent2); margin-bottom: 14px; }
+  .custom-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type="text"] { flex: 1; min-width: 220px; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 12px 14px; color: var(--text); font-family: var(--mono); font-size: 0.88rem; }
+  input[type="text"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,255,242,0.08); }
+  input[type="text"]::placeholder { color: var(--text-dim); }
+  .go-btn { background: transparent; border: 1px solid var(--accent); color: var(--accent); font-family: var(--mono); font-weight: 600; font-size: 0.86rem; letter-spacing: 0.04em; padding: 12px 22px; border-radius: 5px; cursor: pointer; transition: background 0.2s ease, box-shadow 0.2s ease; }
+  .go-btn:hover { background: rgba(0,255,242,0.08); box-shadow: 0 0 16px rgba(0,255,242,0.25); }
+  footer { margin-top: 60px; text-align: center; color: var(--text-dim); font-size: 0.75rem; letter-spacing: 0.04em; }
+  @media (max-width: 640px) { h1 { font-size: 1.9rem; } .sites-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } }
 </style>
 </head>
 <body>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
 <div class="container">
-<header>
-<h1>Scramjet Proxy Launcher</h1>
-<p class="subtitle">Hosted on GitHub Pages, proxying through your Render-hosted Scramjet instance</p>
-</header>
-
-<div class="info-box">
-<h3>Important Notice</h3>
-<p>For educational purposes. Comply with your local laws and each site's terms of service.</p>
+  <header>
+    <span class="tag">scramjet // self-hosted</span>
+    <h1>launcher<span class="cursor">&nbsp;</span></h1>
+    <p class="subtitle">Routed through a private Scramjet instance on Render. Pick a destination or drop in your own URL below.</p>
+    <div class="notice"><b>Note —</b> this proxy is for educational / personal use. Comply with local laws and each site's terms of service.</div>
+  </header>
+  <div class="category"><div class="category-title">Video</div><div class="sites-grid">
+    <button class="site-btn" onclick="proxyOpen('https://www.youtube.com')">YouTube</button>
+    <button class="site-btn" onclick="proxyOpen('https://www.netflix.com')">Netflix</button>
+    <button class="site-btn" onclick="proxyOpen('https://www.twitch.tv')">Twitch</button>
+    <button class="site-btn" onclick="proxyOpen('https://www.hulu.com')">Hulu</button>
+  </div></div>
+  <div class="category"><div class="category-title">Social</div><div class="sites-grid">
+    <button class="site-btn" onclick="proxyOpen('https://www.twitter.com')">X / Twitter</button>
+    <button class="site-btn" onclick="proxyOpen('https://www.instagram.com')">Instagram</button>
+    <button class="site-btn" onclick="proxyOpen('https://www.tiktok.com')">TikTok</button>
+    <button class="site-btn" onclick="proxyOpen('https://www.reddit.com')">Reddit</button>
+  </div></div>
+  <div class="category"><div class="category-title">Music</div><div class="sites-grid">
+    <button class="site-btn" onclick="proxyOpen('https://www.spotify.com')">Spotify</button>
+    <button class="site-btn" onclick="proxyOpen('https://www.soundcloud.com')">SoundCloud</button>
+  </div></div>
+  <div class="category"><div class="category-title">Shopping</div><div class="sites-grid">
+    <button class="site-btn" onclick="proxyOpen('https://www.amazon.com')">Amazon</button>
+    <button class="site-btn" onclick="proxyOpen('https://www.ebay.com')">eBay</button>
+  </div></div>
+  <div class="category"><div class="category-title">Messaging</div><div class="sites-grid">
+    <button class="site-btn" onclick="proxyOpen('https://web.telegram.org')">Telegram</button>
+    <button class="site-btn" onclick="proxyOpen('https://discord.com')">Discord</button>
+  </div></div>
+  <div class="category"><div class="category-title">Work</div><div class="sites-grid">
+    <button class="site-btn" onclick="proxyOpen('https://www.google.com')">Google</button>
+    <button class="site-btn" onclick="proxyOpen('https://mail.google.com')">Gmail</button>
+  </div></div>
+  <div class="category"><div class="category-title">AI / Dev</div><div class="sites-grid">
+    <button class="site-btn" onclick="proxyOpen('https://chatgpt.com')">ChatGPT</button>
+    <button class="site-btn" onclick="proxyOpen('https://github.com')">GitHub</button>
+  </div></div>
+  <div class="category"><div class="category-title">News</div><div class="sites-grid">
+    <button class="site-btn" onclick="proxyOpen('https://en.wikipedia.org')">Wikipedia</button>
+    <button class="site-btn" onclick="proxyOpen('https://www.bbc.com')">BBC</button>
+  </div></div>
+  <div class="category"><div class="category-title">Gaming</div><div class="sites-grid">
+    <button class="site-btn" onclick="proxyOpen('https://www.roblox.com')">Roblox</button>
+    <button class="site-btn" onclick="proxyOpen('https://store.steampowered.com')">Steam</button>
+  </div></div>
+  <div class="info-box">
+    <h3>Custom Target</h3>
+    <div class="custom-row">
+      <input type="text" id="customUrl" placeholder="https://example.com" autocomplete="off">
+      <button class="go-btn" onclick="proxyCustom()">Launch →</button>
+    </div>
+  </div>
+  <footer>scramjet-app.onrender.com · powered by @mercuryworkshop/scramjet</footer>
 </div>
-
-<div class="category">
-<h2 class="category-title">Video Streaming</h2>
-<div class="sites-grid">
-<button class="site-btn video" onclick="proxyOpen('https://www.youtube.com')"><span class="emoji">&#128250;</span>YouTube</button>
-<button class="site-btn video" onclick="proxyOpen('https://www.netflix.com')"><span class="emoji">&#127909;</span>Netflix</button>
-<button class="site-btn video" onclick="proxyOpen('https://www.twitch.tv')"><span class="emoji">&#128126;</span>Twitch</button>
-<button class="site-btn video" onclick="proxyOpen('https://www.hulu.com')"><span class="emoji">&#128253;</span>Hulu</button>
-</div>
-</div>
-
-<div class="category">
-<h2 class="category-title">Social Media</h2>
-<div class="sites-grid">
-<button class="site-btn social" onclick="proxyOpen('https://www.twitter.com')"><span class="emoji">X</span>X (Twitter)</button>
-<button class="site-btn social" onclick="proxyOpen('https://www.instagram.com')"><span class="emoji">&#128247;</span>Instagram</button>
-<button class="site-btn social" onclick="proxyOpen('https://www.tiktok.com')"><span class="emoji">&#127925;</span>TikTok</button>
-<button class="site-btn social" onclick="proxyOpen('https://www.reddit.com')"><span class="emoji">&#129302;</span>Reddit</button>
-</div>
-</div>
-
-<div class="category">
-<h2 class="category-title">Music</h2>
-<div class="sites-grid">
-<button class="site-btn music" onclick="proxyOpen('https://www.spotify.com')"><span class="emoji">&#127911;</span>Spotify</button>
-<button class="site-btn music" onclick="proxyOpen('https://www.soundcloud.com')"><span class="emoji">&#9729;&#65039;</span>SoundCloud</button>
-</div>
-</div>
-
-<div class="category">
-<h2 class="category-title">Shopping</h2>
-<div class="sites-grid">
-<button class="site-btn shopping" onclick="proxyOpen('https://www.amazon.com')"><span class="emoji">&#128230;</span>Amazon</button>
-<button class="site-btn shopping" onclick="proxyOpen('https://www.ebay.com')"><span class="emoji">&#127991;&#65039;</span>eBay</button>
-</div>
-</div>
-
-<div class="category">
-<h2 class="category-title">Messaging</h2>
-<div class="sites-grid">
-<button class="site-btn messaging" onclick="proxyOpen('https://web.telegram.org')"><span class="emoji">&#9992;&#65039;</span>Telegram</button>
-<button class="site-btn messaging" onclick="proxyOpen('https://discord.com')"><span class="emoji">&#127918;</span>Discord</button>
-</div>
-</div>
-
-<div class="category">
-<h2 class="category-title">Work &amp; Productivity</h2>
-<div class="sites-grid">
-<button class="site-btn work" onclick="proxyOpen('https://www.google.com')"><span class="emoji">&#128269;</span>Google</button>
-<button class="site-btn work" onclick="proxyOpen('https://mail.google.com')"><span class="emoji">&#9993;&#65039;</span>Gmail</button>
-</div>
-</div>
-
-<div class="category">
-<h2 class="category-title">AI &amp; Tech</h2>
-<div class="sites-grid">
-<button class="site-btn ai" onclick="proxyOpen('https://chatgpt.com')"><span class="emoji">&#129302;</span>ChatGPT</button>
-<button class="site-btn ai" onclick="proxyOpen('https://github.com')"><span class="emoji">&#128025;</span>GitHub</button>
-</div>
-</div>
-
-<div class="category">
-<h2 class="category-title">News</h2>
-<div class="sites-grid">
-<button class="site-btn news" onclick="proxyOpen('https://en.wikipedia.org')"><span class="emoji">&#128214;</span>Wikipedia</button>
-<button class="site-btn news" onclick="proxyOpen('https://www.bbc.com')"><span class="emoji">&#128250;</span>BBC</button>
-</div>
-</div>
-
-<div class="category">
-<h2 class="category-title">Gaming</h2>
-<div class="sites-grid">
-<button class="site-btn gaming" onclick="proxyOpen('https://www.roblox.com')"><span class="emoji">&#129521;</span>Roblox</button>
-<button class="site-btn gaming" onclick="proxyOpen('https://store.steampowered.com')"><span class="emoji">&#127918;</span>Steam</button>
-</div>
-</div>
-
-<div class="info-box">
-<h3>Custom URL</h3>
-<input type="text" id="customUrl" placeholder="https://example.com">
-<button class="site-btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin-top: 10px; width: 100%;" onclick="proxyCustom()">Open Custom URL</button>
-</div>
-</div>
-
 <script>
-const proxyBase = 'https://scramjet-app-plhs.onrender.com/';
-function proxyOpen(url) {
-  window.open(proxyBase + '?url=' + encodeURIComponent(url), '_blank');
-}
-function proxyCustom() {
-  const customUrl = document.getElementById('customUrl').value.trim();
-  if (!customUrl) { alert('Please enter a URL'); return; }
-  const full = /^https?:\/\//i.test(customUrl) ? customUrl : 'https://' + customUrl;
-  proxyOpen(full);
-}
-document.getElementById('customUrl').addEventListener('keypress', function(e) {
-  if (e.key === 'Enter') proxyCustom();
-});
+  const proxyBase = 'https://scramjet-app-plhs.onrender.com/';
+  function proxyOpen(url) { window.open(proxyBase + '?url=' + encodeURIComponent(url), '_blank'); }
+  function proxyCustom() {
+    const customUrl = document.getElementById('customUrl').value.trim();
+    if (!customUrl) return;
+    const full = /^https?:\/\//i.test(customUrl) ? customUrl : 'https://' + customUrl;
+    proxyOpen(full);
+  }
+  document.getElementById('customUrl').addEventListener('keypress', function(e) { if (e.key === 'Enter') proxyCustom(); });
 </script>
 </body>
 </html>
